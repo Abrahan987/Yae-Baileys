@@ -1,1 +1,15 @@
-IyBZYWUtQmFpbGV5cwoKQ29uIHVuIHNvY2tldCBjb25lY3RhZG8gcHVlZGVzIGFjdGl2YXIgZWwgaW5kaWNhZG9yIGRlIGVzY3JpdHVyYSBwb3IgbWVuc2FqZSBkZSB0ZXh0byBlbiBjaGF0cyBpbmRpdmlkdWFsZXMgeSBncnVwb3MuCgpgYGBqcwphd2FpdCBzb2NrLnNlbmRNZXNzYWdlKGppZCwgeyB0ZXh0OiAnSG9sYScgfSwgeyBzaG93VHlwaW5nOiB0cnVlIH0pCmBgYAoKTGEgb3BjacOzbiBlc3TDoSBkZXNhY3RpdmFkYSBwb3IgZGVmZWN0by4gRW52w61hIGRvcyBldmVudG9zIGFkaWNpb25hbGVzIHBvciBjb252ZXJzYWNpw7NuIGFjdGl2YSBzaW4gZXNwZXJhciBzdSBjb25maXJtYWNpw7NuLiBTaSBlbCBlbnbDrW8gdGVybWluYSBlbnNlZ3VpZGEsIGVsIGluZGljYWRvciBwb2Ryw61hIG5vIHZlcnNlLiBQYXJhIG9taXRpciBsYSBjb25zdWx0YSBkZSB2aXN0YSBwcmV2aWEgZGUgdW4gZW5sYWNlLCB1c2EgYHsgdGV4dDogdXJsLCBsaW5rUHJldmlldzogZmFsc2UgfWAgY29tbyBjb250ZW5pZG8uCgpDb24gZWwgcGFxdWV0ZSBvcGNpb25hbCB3cyBzZSBkZXNhY3RpdmEgbGEgY29tcHJlc2nDs24gZGUgdHJhbWFzIGNpZnJhZGFzLiBMYXMgY29uc3VsdGFzIHNpbXVsdMOhbmVhcyBkZSBjb25leGnDs24gbXVsdGltZWRpYSBjb21wYXJ0ZW4gdW5hIHBldGljacOzbiB5IHNlIHB1ZWRlIHJlaW50ZW50YXIgdHJhcyB1biBmYWxsby4gTGFzIGNhY2jDqXMgZXh0ZXJuYXMgc2luIG1nZXQgZGViZW4gYWRtaXRpciBoYXN0YSBvY2hvIGxlY3R1cmFzIHNpbXVsdMOhbmVhcy4gTGEgY2FjaMOpIGludGVncmFkYSBjb25zZXJ2YSBtZ2V0LgoKIyMgUHJ1ZWJhcyBsb2NhbGVzCgpDb24gTm9kZSAyNCwgZWplY3V0YSBgbnBtIGluc3RhbGwgLS1uby1zYXZlIHdzQDhgIHkgbHVlZ28gYG5vZGUgLS1leHBlcmltZW50YWwtdGVzdC1tb2R1bGUtbW9ja3MgLS10ZXN0IHRlc3Qvc3BlZWQudGVzdC5qc2AuIExhIHBydWViYSBkZSBjYWNow6kgc2ltdWxhIDQ4IGxlY3R1cmFzIGRlIDUgbXMuIE5vIG1pZGUgbGEgZW50cmVnYSBlbiBXaGF0c0FwcC4K
+# Yae-Baileys
+
+Con un socket conectado puedes activar el indicador de escritura por mensaje de texto en chats individuales y grupos.
+
+```js
+await sock.sendMessage(jid, { text: 'Hola' }, { showTyping: true })
+```
+
+La opción está desactivada por defecto. Envía dos eventos adicionales por conversación activa sin esperar su confirmación. Si el envío termina enseguida, el indicador podría no verse. Para omitir la consulta de vista previa de un enlace, usa `{ text: url, linkPreview: false }` como contenido.
+
+Con el paquete opcional ws se desactiva la compresión de tramas cifradas. Las consultas simultáneas de conexión multimedia comparten una petición y se puede reintentar tras un fallo. Las cachés externas sin mget deben admitir hasta ocho lecturas simultáneas. La caché integrada conserva mget.
+
+## Pruebas locales
+
+Con Node 24, ejecuta `npm install --no-save ws@8` y luego `node --experimental-test-module-mocks --test test/speed.test.js`. La prueba de caché simula 48 lecturas de 5 ms. No mide la entrega en WhatsApp.
