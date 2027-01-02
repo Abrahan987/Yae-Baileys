@@ -48,6 +48,7 @@ export interface CardSendResult {
  * and servers; sendCard can fall back only when the interactive send reports an error.
  */
 export type WASocketWithCards = Record<string, any> & {
+    getViewOnceMessage(jid: string, id: string): Record<string, any> | undefined;
     sendCard(
         jid: string,
         card: CardContent,
